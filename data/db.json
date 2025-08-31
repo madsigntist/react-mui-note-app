@@ -1,0 +1,40 @@
+{
+  "notes": [
+    {
+      "id": "2",
+      "title": "My second note",
+      "details": "Details of my second note",
+      "category": "money"
+    },
+    {
+      "id": "988c",
+      "title": "Zombi Graves",
+      "details": "When you gonna stream??",
+      "category": "reminders"
+    },
+    {
+      "id": "1872",
+      "title": "Tester",
+      "details": "import React, { useEffect, useState } from \"react\";\nimport { Container, Grid, Paper, Box } from \"@mui/material\";\nimport NoteCard from \"../components/NoteCard\";\nimport Masonry from \"react-masonry-css\";\n\nexport default function Notes() {\n  const [notes, setNotes] = useState([]);\n\n  useEffect(() => {\n    fetch(\"http://localhost:8000/notes\")\n      .then((res) => res.json())\n      .then((data) => setNotes(data));\n  }, []);\n\n  const handleDelete = async (id) => {\n    await fetch(\"http://localhost:8000/notes/\" + id, {\n      method: \"DELETE\",\n    });\n\n    const newNotes = notes.filter((note) => note.id !== id);\n    setNotes(newNotes);\n  };\n\n  return (\n    <Container>\n      <Box>\n        <Masonry\n          breakpointCols={3}\n          className=\"my-masonry-grid\"\n          columnClassName=\"my-masonry-grid_column\"\n        >\n          {notes.map((note) => (\n            <div key={note.id}>\n              <NoteCard note={note} handleDelete={handleDelete} />\n            </div>\n          ))}\n        </Masonry>\n      </Box>\n    </Container>\n  );\n}\n",
+      "category": "todos"
+    },
+    {
+      "id": "6e74",
+      "title": "tester test",
+      "details": "asdfasdfasd fasdf asdfawsdfqwe ",
+      "category": "money"
+    },
+    {
+      "id": "335c",
+      "title": "werwe",
+      "details": "asdfas dfa awsdf ",
+      "category": "todos"
+    },
+    {
+      "id": "e88e",
+      "title": "werwer ",
+      "details": "asdfasdf werwer sdfasdf ",
+      "category": "todos"
+    }
+  ]
+}

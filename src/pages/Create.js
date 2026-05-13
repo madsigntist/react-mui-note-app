@@ -12,7 +12,9 @@ import {
   FormLabel,
 } from "@mui/material";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import CloseIcon from "@mui/icons-material/Close";
 import { useHistory } from "react-router-dom";
+import { format } from "date-fns";
 
 export default function Create() {
   const history = useHistory();
@@ -20,13 +22,13 @@ export default function Create() {
   const [details, setDetails] = useState("");
   const [titleError, setTitleError] = useState(false);
   const [detailsError, setDetailsError] = useState(false);
-  const [category, setCategory] = useState("todos");
+  const [category, setCategory] = useState("reminder");
 
   const styles = {
     field: { marginTop: 2, marginBottom: 2, display: "block" },
     button: {
-      backgroundColor: "violet",
-      "&:hover": { backgroundColor: "purple" },
+      backgroundColor: "#3b82f6",
+      "&:hover": { backgroundColor: "#60a5fa", color: "#0f172a" },
     },
   };
 
@@ -44,24 +46,39 @@ export default function Create() {
     }
 
     if (title && details) {
-      fetch("http://localhost:8000/notes", {
+      const date = format(new Date(), "MMM d, yyyy");
+      fetch("/notes", {
         method: "POST",
         headers: { "Content-type": "application/json" },
-        body: JSON.stringify({ title, details, category }),
+        body: JSON.stringify({ title, details, category, date }),
       }).then(() => history.push("/"));
     }
   };
 
   return (
     <Container>
-      <Typography
-        variant="h6"
-        color="textSecondary"
-        component="h2"
-        gutterBottom
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          mb: 1,
+        }}
       >
-        Create a New Note
-      </Typography>
+        <Typography variant="h6" sx={{ color: "#94a3b8" }} component="h2">
+          Create a New Note
+        </Typography>
+        <Button
+          onClick={() => history.push("/")}
+          sx={{
+            minWidth: 0,
+            color: "#64748b",
+            "&:hover": { color: "#f87171" },
+          }}
+        >
+          <CloseIcon />
+        </Button>
+      </Box>
 
       <Box
         component="form"
@@ -71,7 +88,6 @@ export default function Create() {
       >
         <TextField
           sx={styles.field}
-          id="outlined-basic"
           label="Note Title"
           variant="outlined"
           fullWidth
@@ -81,7 +97,6 @@ export default function Create() {
         />
         <TextField
           sx={styles.field}
-          id="outlined-basic"
           label="Note Details"
           variant="outlined"
           multiline
@@ -92,19 +107,33 @@ export default function Create() {
           onChange={(e) => setDetails(e.target.value)}
         />
         <FormControl sx={styles.field}>
-          <FormLabel>Note Category</FormLabel>
+          <FormLabel
+            sx={{ color: "#94a3b8", "&.Mui-focused": { color: "#3b82f6" } }}
+          >
+            Note Category
+          </FormLabel>
           <RadioGroup
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
-            <FormControlLabel value="todos" control={<Radio />} label="Todos" />
-            <FormControlLabel value="money" control={<Radio />} label="Money" />
             <FormControlLabel
-              value="reminders"
+              value="urgent"
               control={<Radio />}
-              label="Reminders"
+              label="Urgent"
+              sx={{ color: "#e2e8f0" }}
             />
-            <FormControlLabel value="work" control={<Radio />} label="Work" />
+            <FormControlLabel
+              value="reminder"
+              control={<Radio />}
+              label="Reminder"
+              sx={{ color: "#e2e8f0" }}
+            />
+            <FormControlLabel
+              value="project-update"
+              control={<Radio />}
+              label="Project Update"
+              sx={{ color: "#e2e8f0" }}
+            />
           </RadioGroup>
         </FormControl>
         <Button

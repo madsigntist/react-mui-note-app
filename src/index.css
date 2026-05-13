@@ -1,25 +1,49 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-
 body {
   margin: 0;
+  background-color: #0f172a;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .my-masonry-grid {
-  display: -webkit-box; /* Not needed if autoprefixing */
-  display: -ms-flexbox; /* Not needed if autoprefixing */
   display: flex;
-  margin-left: -30px; /* gutter size offset */
+  margin-left: -30px;
   width: auto;
 }
 .my-masonry-grid_column {
-  padding-left: 30px; /* gutter size */
+  padding-left: 30px;
   background-clip: padding-box;
 }
-
-/* Style your items */
-.my-masonry-grid_column > div { /* change div to reference your elements you put in <Masonry> */
+.my-masonry-grid_column > div {
   margin-bottom: 30px;
+}
+
+/* ── Mobile: hide sidebar, full-width appbar ── */
+@media (max-width: 599px) {
+  .MuiDrawer-root,
+  .MuiDrawer-paper {
+    display: none !important;
+  }
+  header.MuiAppBar-root {
+    width: 100% !important;
+    margin-left: 0 !important;
+    left: 0 !important;
+  }
+  .mobile-nav-icons {
+    display: flex !important;
+  }
+  .desktop-date {
+    display: none !important;
+  }
+}
+
+@media (min-width: 600px) {
+  .mobile-nav-icons {
+    display: none !important;
+  }
+  .desktop-date {
+    display: block !important;
+  }
 }

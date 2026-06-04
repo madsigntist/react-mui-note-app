@@ -33,7 +33,7 @@
       "react-app/jest"
     ]
   },
-  "proxy": "http://localhost:8000",
+  "proxy": "http://localhost:4801",
   "browserslist": {
     "production": [
       ">0.2%",
